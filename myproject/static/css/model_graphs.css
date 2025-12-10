@@ -1,0 +1,33 @@
+body {
+    background: linear-gradient(135deg, #000820, #001530);
+    color: #e0e7ff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.graph-select {
+    max-width: 400px;
+    margin: 30px auto 20px;
+    text-align: center;
+    color: #e0e7ff;
+}
+
+.graph-select select {
+    padding: 10px 12px;
+    font-size: 1rem;
+    border-radius: 6px;
+    border: 1px solid #77aaff;
+    background-color: #002244;
+    color: #aaddff;
+    cursor: pointer;
+}
+
+.chart-container {
+    max-width: 700px;
+    margin: 20px auto;
+    background: rgba(0,0,0,0.7);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 0 20px #3399ff88;
+}

@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Accent Recognition Forecast{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/forecast.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="accent-form">
+    <h2>Upload Audio for Accent Recognition</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label for="audio_file" class="custom-file-label">Select an audio file</label>
+        <input type="file" id="audio_file" name="audio_file" accept="audio/*" required class="custom-file-input">
+        <span id="file-chosen">No file chosen</span>
+        <button type="submit" class="btn">Submit for Prediction</button>
+    </form>
+
+    {% if audio_url %}
+    <div class="audio-player">
+        <h3>Uploaded Audio:</h3>
+        <audio controls>
+            <source src="{{ audio_url }}" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+    {% endif %}
+
+    {% if prediction %}
+    <div class="prediction-result">
+        <h3>Prediction Result:</h3>
+        <p>{{ prediction }}</p>
+
+        {% if confidence0 is not none and confidence1 is not none %}
+        <div class="confidence-container">
+            <canvas id="confidenceChart" width="350" height="200"></canvas>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+
+{% if confidence0 is not none and confidence1 is not none %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+<script>
+  const ctx = document.getElementById('confidenceChart').getContext('2d');
+  const confidenceChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+          labels: ['Not Indian accent', 'Indian accent'],
+          datasets: [{
+              label: 'Confidence (%)',
+              data: [{{ confidence0 }}, {{ confidence1 }}],
+              backgroundColor: ['#2563eb', '#f97316']
+          }]
+      },
+      options: {
+          plugins: {
+              datalabels: {
+                  anchor: 'end',
+                  align: 'top',
+                  color: '#22223b',
+                  font: {
+                      weight: 'bold',
+                      size: 14,
+                  },
+                  formatter: function(value) {
+                      return value + '%';
+                  }
+              },
+              legend: {
+                  display: false
+              },
+              tooltip: {
+                  enabled: true
+              }
+          },
+          scales: {
+              y: {
+                  beginAtZero: true,
+                  max: 100,
+                  ticks: {
+                      stepSize: 10
+                  },
+                  title: {
+                      display: true,
+                      text: 'Confidence in %'
+                  }
+              }
+          }
+      },
+      plugins: [ChartDataLabels]
+  });
+</script>
+{% endif %}
+
+<script>
+  // Custom file input behavior to show file name
+  const actualBtn = document.getElementById('audio_file');
+  const fileChosen = document.getElementById('file-chosen');
+
+  actualBtn.addEventListener('change', function(){
+    fileChosen.textContent = this.files[0] ? this.files[0].name : 'No file chosen';
+  });
+</script>
+{% endblock %}

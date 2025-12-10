@@ -1,0 +1,93 @@
+/* Container styling */
+.accent-form {
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 32px 28px 24px 28px;
+    background: #f6f8fa;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.09);
+}
+
+/* Heading */
+.accent-form h2 {
+    text-align: center;
+    font-weight: 600;
+    color: #2563eb;
+    margin-bottom: 24px;
+}
+
+/* Custom File Input */
+.custom-file-label {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #2563eb;
+    color: white;
+    font-weight: 500;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 12px;
+    user-select: none;
+    transition: background-color 0.3s ease;
+}
+
+.custom-file-label:hover {
+    background-color: #162a79;
+}
+
+.custom-file-input {
+    display: none; /* hide native file input */
+}
+
+#file-chosen {
+    margin-left: 12px;
+    font-style: italic;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+/* Submit Button */
+.btn {
+    display: block;
+    width: 100%;
+    background: #2563eb;
+    color: #f8fafc;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 0;
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin-bottom: 12px;
+    transition: background 0.2s;
+}
+
+.btn:hover {
+    background: #162a79;
+}
+
+/* Audio player styling */
+.audio-player {
+    margin-top: 20px;
+    margin-bottom: 24px;
+}
+
+/* Prediction result styling */
+.prediction-result {
+    margin-top: 18px;
+    padding: 14px;
+    background: #e0e7ff;
+    border-radius: 8px;
+    color: #22223b;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.prediction-result h3 {
+    font-size: 1.08rem;
+    color: #2563eb;
+    margin-bottom: 6px;
+}
+
+/* Confidence container */
+.confidence-container {
+    margin-top: 12px;
+}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Home - Accent Prediction{% endblock %}
+{% block content %}
+<div class="home-wrapper">
+  {% if user.is_authenticated %}
+    <div class="dashboard-options">
+      <!-- <a href="{% url 'train_model' %}" class="option-card">
+        <span class="option-title">Train the Model</span>
+        <span class="option-desc">Train your machine learning model with latest data.</span>
+      </a> -->
+      <a href="{% url 'forecast' %}" class="option-card">
+        <span class="option-title">Recognise the voice Accent</span>
+        <span class="option-desc">Audio file will helps in Recognition of the indian acent.</span>
+      </a>
+      <a href="{% url 'model_graphs' %}" class="option-card">
+        <span class="option-title">Model Graphs</span>
+        <span class="option-desc">See accuracy, trend, error rate and more.</span>
+      </a>
+    </div>
+  {% else %}
+  <h2>Welcome to Indian Accent Prediction Portal</h2>
+  {% endif %}
+</div>
+{% endblock %}

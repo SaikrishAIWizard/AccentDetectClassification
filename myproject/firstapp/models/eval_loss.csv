@@ -1,0 +1,3 @@
+"train/global_step","clear-galaxy-1 - _step","clear-galaxy-1 - _step__MIN","clear-galaxy-1 - _step__MAX","clear-galaxy-1 - eval/loss","clear-galaxy-1 - eval/loss__MIN","clear-galaxy-1 - eval/loss__MAX"
+"500","19.5","9","30","0.5588178336620331","0.42444783449172974","0.6931878328323364"
+"919","35.5","35","36","0.2842092514038086","0.2842092514038086","0.2842092514038086"
